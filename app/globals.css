@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #080808;
+  --bg-surface: #111111;
+  --bg-card: #151515;
+  --bg-card-hover: #1b1b1b;
+  --accent-orange: #ff4d00;
+  --accent-orange-bright: #ff621f;
+  --accent-red: #c92a00;
+  --text-primary: #ffffff;
+  --text-secondary: #a1a1aa;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+}
+
+@theme inline {
+  --color-background: var(--bg-primary);
+  --color-foreground: var(--text-primary);
+  --color-accent: var(--accent-orange);
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #080808;
+  color: #ffffff;
+}
+
+body {
+  background-color: #080808;
+  color: #ffffff;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Signature Folioblox Dark fiery orange-red hero gradient */
+.hero-gradient {
+  background:
+    radial-gradient(
+      68% 72% at 54% 34%,
+      rgba(255, 102, 26, 0.92) 0%,
+      rgba(245, 62, 10, 0.85) 34%,
+      rgba(176, 30, 5, 0.72) 62%,
+      rgba(22, 6, 3, 0.96) 92%
+    ),
+    linear-gradient(
+      145deg,
+      #ff4d00 0%,
+      #e63500 32%,
+      #7c1604 68%,
+      #100503 100%
+    );
+}
+
+/* Subtle top ambient glow for inner pages */
+.page-ambient-glow {
+  background: radial-gradient(
+    60% 50% at 50% 0%,
+    rgba(255, 77, 0, 0.22) 0%,
+    rgba(201, 42, 0, 0.08) 45%,
+    rgba(8, 8, 8, 0) 80%
+  );
+}
+
+/* Subtle dot grid texture */
+.bg-dot-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Custom selection color */
+::selection {
+  background-color: #ff4d00;
+  color: #ffffff;
+}
