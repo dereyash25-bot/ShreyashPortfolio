@@ -59,9 +59,11 @@ export async function POST(request: Request) {
     );
   }
 
-  const gmailUser = process.env.GMAIL_USER;
-  const gmailAppPassword = process.env.GMAIL_APP_PASSWORD;
-  const toEmail = process.env.CONTACT_TO_EMAIL || SITE_CONFIG.email;
+  const gmailUser = process.env.GMAIL_USER?.trim() ?? "";
+  const gmailAppPassword =
+    process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, "") ?? "";
+  const toEmail =
+    process.env.CONTACT_TO_EMAIL?.trim() || SITE_CONFIG.email;
 
   if (!gmailUser || !gmailAppPassword) {
     return Response.json(
@@ -74,7 +76,9 @@ export async function POST(request: Request) {
   }
 
   const transporter = nodemailer.createTransport({
-    service: "gmail",
+    host: "smtp.gmail.com",
+    port: 465,
+    secure: true,
     auth: {
       user: gmailUser,
       pass: gmailAppPassword,
@@ -112,9 +116,21 @@ export async function POST(request: Request) {
 
     return Response.json({ ok: true });
   } catch (err) {
-    console.error("Failed to send contact email:", err);
+    const smtpErr = err as { code?: string; responseCode?: number; message?: string };
+    console.error("Failed to send contact email:", {
+      code: smtpErr?.code,
+      responseCode: smtpErr?.responseCode,
+      message: smtpErr?.message,
+    });
+
+    const isAuthError =
+      smtpErr?.code === "EAUTH" || smtpErr?.responseCode === 535;
     return Response.json(
-      { error: "Could not send your message right now. Please try again later." },
+      {
+        error: isAuthError
+          ? "Email authentication failed — verify GMAIL_USER and your 16-character Google App Password in Vercel."
+          : "Could not send your message right now. Please try again later.",
+      },
       { status: 500 }
     );
   }
