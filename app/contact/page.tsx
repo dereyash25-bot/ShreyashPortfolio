@@ -35,42 +35,50 @@ export default function ContactPage() {
       return;
     }
 
-    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim() ?? "";
-    if (!accessKey) {
+    const rawFormspreeId = process.env.NEXT_PUBLIC_FORMSPREE_ID?.trim() ?? "";
+    if (!rawFormspreeId) {
       setError(
-        "Contact form is not configured yet (missing NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY). Please email directly."
+        "Contact form is not configured yet (missing NEXT_PUBLIC_FORMSPREE_ID). Please email directly."
       );
       return;
     }
 
+    const endpoint = rawFormspreeId.startsWith("https://")
+      ? rawFormspreeId
+      : `https://formspree.io/f/${rawFormspreeId}`;
+
     setError("");
     setSending(true);
     try {
-      const response = await fetch("https://api.web3forms.com/submit", {
+      const response = await fetch(endpoint, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
         body: JSON.stringify({
-          access_key: accessKey,
           name: trimmedName,
           email: trimmedEmail,
-          subject: `[Portfolio] ${inquiryType} from ${trimmedName}`,
-          from_name: "Shreyash Portfolio Contact",
-          inquiry_type: inquiryType,
+          inquiryType,
           message: trimmedMessage,
+          _subject: `[Portfolio] ${inquiryType} from ${trimmedName}`,
         }),
       });
 
       const data = (await response.json().catch(() => null)) as {
-        success?: boolean;
-        message?: string;
+        ok?: boolean;
+        error?: string;
+        errors?: Array<{ message?: string }>;
       } | null;
 
-      if (!response.ok || !data?.success) {
+      if (!response.ok || data?.ok === false) {
+        const formspreeError =
+          data?.errors
+            ?.map((item) => item.message)
+            .filter(Boolean)
+            .join(", ") || data?.error;
         setError(
-          data?.message || "Could not send your message. Please try again."
+          formspreeError || "Could not send your message. Please try again."
         );
         return;
       }
