@@ -20,32 +20,57 @@ export default function ContactPage() {
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (!name.trim() || !email.trim() || !message.trim()) {
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedMessage = message.trim();
+
+    if (!trimmedName || !trimmedEmail || !trimmedMessage) {
       setError("Please fill in your name, email, and message.");
+      return;
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(trimmedEmail)) {
+      setError("Please enter a valid email address.");
+      return;
+    }
+
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim() ?? "";
+    if (!accessKey) {
+      setError(
+        "Contact form is not configured yet (missing NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY). Please email directly."
+      );
       return;
     }
 
     setError("");
     setSending(true);
     try {
-      const response = await fetch("/api/contact", {
+      const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
         body: JSON.stringify({
-          name: name.trim(),
-          email: email.trim(),
-          inquiryType,
-          message: message.trim(),
+          access_key: accessKey,
+          name: trimmedName,
+          email: trimmedEmail,
+          subject: `[Portfolio] ${inquiryType} from ${trimmedName}`,
+          from_name: "Shreyash Portfolio Contact",
+          inquiry_type: inquiryType,
+          message: trimmedMessage,
         }),
       });
 
       const data = (await response.json().catch(() => null)) as {
-        error?: string;
+        success?: boolean;
+        message?: string;
       } | null;
 
-      if (!response.ok) {
+      if (!response.ok || !data?.success) {
         setError(
-          data?.error || "Could not send your message. Please try again."
+          data?.message || "Could not send your message. Please try again."
         );
         return;
       }
