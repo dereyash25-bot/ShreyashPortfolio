@@ -29,14 +29,11 @@ export default function ProjectsPage() {
       <Navbar variant="page" />
 
       <main className="page-ambient-glow flex-1">
-        <div className="mx-auto max-w-[1200px] px-5 py-14 sm:px-8 sm:py-20">
+        <div className="mx-auto max-w-[1200px] px-5 pt-10 pb-14 sm:px-8 sm:pt-14 sm:pb-20">
           {/* Header */}
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl">
-              <p className="text-sm font-semibold text-[#FF4D00]">
-                Selected Work
-              </p>
-              <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-white sm:text-6xl">
+              <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-6xl">
                 Projects &amp; Builds
               </h1>
               <p className="mt-4 text-base leading-relaxed text-zinc-400 sm:text-lg">
@@ -122,14 +119,16 @@ export default function ProjectsPage() {
                         size="sm"
                         onClick={() => setActiveProject(project)}
                       />
-                      <a
-                        href={project.repoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-xs text-zinc-400 transition hover:text-white"
-                      >
-                        GitHub ↗
-                      </a>
+                      {project.repoUrl && (
+                        <a
+                          href={project.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-xs text-zinc-400 transition hover:text-white"
+                        >
+                          GitHub ↗
+                        </a>
+                      )}
                     </div>
                   </div>
                 </div>

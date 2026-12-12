@@ -60,7 +60,7 @@ export interface ProjectItem {
   homeStack?: string[];
   stack: string[];
   liveUrl: string;
-  repoUrl: string;
+  repoUrl?: string;
   accentLabel: string;
 }
 
@@ -82,19 +82,20 @@ export const SITE_CONFIG = {
   headlineMain: "Full Stack\nDeveloper",
   heroRightTitle: "Great code should\nfeel invisible.",
   heroRightCopy:
-    "CSE student & Intern at Teliolabs building React apps, REST APIs, AI tools, and telecom automation.",
+    "CSE student & Intern at Teliolabs Communication building React apps, REST APIs, AI tools, and telecom automation.",
   aboutEyebrow: "Behind the Craft",
   aboutHeadline: "Shaping Reliable Systems & Clean Interfaces",
   aboutBody:
-    "B.Tech Computer Science Engineering student with 6 months of internship experience at Teliolabs. I build fast, responsive React web applications, Python and Java backends, and practical automation tools that solve real-world business problems.",
+    "B.Tech Computer Science Engineering student with 6 months of internship experience at Teliolabs Communication. I build fast, responsive React web applications, Python and Java backends, and practical automation tools that solve real-world business problems.",
   aboutSubCta: "Let's Build Something Meaningful Together",
   email: "dereyash25@gmail.com",
   phone: "+91-76204-20823",
   location: "Amaravati, Maharashtra, India",
-  fullAddress: "Forest Colony, Amaravati, Maharashtra, India",
-  availability: "Intern @ Teliolabs · Open to Opportunities",
+  fullAddress: "Maharashtra, India",
+  availability: "Intern @ Teliolabs Communication · Open to Opportunities",
   resumeUrl: "/resume/Shreyash_S_Dere_Resume.pdf",
   naukriUrl: "https://www.naukri.com",
+  githubUrl: "https://github.com",
   socials: [
     { label: "Naukri", href: "https://www.naukri.com" },
     { label: "GitHub", href: "https://github.com" },
@@ -112,7 +113,7 @@ export const NAV_ITEMS: NavItem[] = [
 export const HERO_PILLARS: Pillar[] = [
   {
     number: "#01",
-    title: "Full-Stack Web Apps",
+    title: "Full-Stack Apps",
     description: "Clean React.js dashboards, portals & user workflows.",
   },
   {
@@ -138,7 +139,7 @@ export const TECH_STRIP = [
   { name: "React.js", symbol: "⚛" },
   { name: "SQL", symbol: "DB" },
   { name: "FastAPI", symbol: "⚡" },
-  { name: "OSS / BSS", symbol: "◈" },
+  { name: "Cloud Computing", symbol: "CC" },
 ];
 
 export const HOME_HIGHLIGHT_CARDS = [
@@ -147,7 +148,7 @@ export const HOME_HIGHLIGHT_CARDS = [
     eyebrow: "Career Journey",
     title: "Experience",
     subtitle:
-      "Intern at Teliolabs building internal HR platforms and automated telecom monitoring tools for TTBS.",
+      "Intern at Teliolabs Communication building internal HR platforms and automated telecom monitoring tools for TTBS.",
     href: "/experience",
     cta: "Explore Experience",
   },
@@ -165,7 +166,7 @@ export const HOME_HIGHLIGHT_CARDS = [
     eyebrow: "Technical Stack",
     title: "Skills",
     subtitle:
-      "Python, Java, SQL, React.js, FastAPI, DSA, OOPS, Linux, Git & API testing.",
+      "Python, SQL, React.js, FastAPI, DSA, OOPS, Linux, Git & API testing.",
     href: "/skills",
     cta: "Inspect Skills",
   },
@@ -175,7 +176,7 @@ export const EXPERIENCES: ExperienceItem[] = [
   {
     id: "exp-1",
     role: "Intern",
-    company: "Teliolabs",
+    company: "Teliolabs Communication",
     location: "Enterprise Telecom & Web Apps",
     period: "June 2026 – Dec 2026",
     type: "6 Months Internship",
@@ -199,7 +200,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     ],
     certificate: {
       title: "Internship Completion Certificate",
-      issuer: "Teliolabs",
+      issuer: "Teliolabs Communication",
       duration: "6 Months Internship · June 2026 – Dec 2026",
       url: "/certificates/Teliolabs_Internship_Certificate.pdf",
     },
@@ -212,7 +213,7 @@ export const EDUCATION: EducationItem[] = [
     institution: "Prof. Ram Meghe Institute of Technology & Research, Amravati",
     period: "2023 – 2027 · Percentage: 62%",
     detail:
-      "Core coursework in Data Structures & Algorithms, OOPS, Database Management Systems (DBMS), Networking Basics, Linux, and Cryptography. Final Year Project: ChequeShield.",
+      "Core coursework in Data Structures & Algorithms, OOPS, Database Management Systems (DBMS), Networking Basics, and Cryptography. Final Year Project: ChequeShield.",
   },
   {
     degree: "Higher Secondary Certificate (HSC)",
@@ -289,7 +290,6 @@ export const PROJECTS: ProjectItem[] = [
       "SQL",
     ],
     liveUrl: "/experience",
-    repoUrl: "https://github.com",
     accentLabel: "B2B SaaS",
   },
   {
@@ -301,7 +301,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline:
       "Automated network job monitoring and daily client report delivery for Tata Tele Business Services (TTBS).",
     description:
-      "Built at Teliolabs to eliminate manual server checking and Excel report building. The system automatically checks daily network discovery jobs across multiple telecom vendors (ECI, Nokia, MPLS, Tejas), spots failed or stuck steps early, and sends formatted status reports to the client.",
+      "Built at Teliolabs Communication to eliminate manual server checking and Excel report building. The system automatically checks daily network discovery jobs across multiple telecom vendors (ECI, Nokia, MPLS, Tejas), spots failed or stuck steps early, and sends formatted status reports to the client.",
     impact:
       "Saves daily manual effort for operations teams, catches silent job failures early, and ensures accurate client reports are delivered on time.",
     roleSummary:
@@ -335,7 +335,7 @@ export const PROJECTS: ProjectItem[] = [
       { label: "Reporting", value: "Automated" },
       { label: "Role", value: "Co-Author & Dev" },
     ],
-    homeStack: ["React.js", "Java", "Spring Boot", "SQL"],
+    homeStack: ["React.js", "Java", "Spring Boot", "SQL", "OSS/BSS"],
     stack: [
       "React.js",
       "Java",
@@ -346,7 +346,6 @@ export const PROJECTS: ProjectItem[] = [
       "Linux CLI",
     ],
     liveUrl: "/experience",
-    repoUrl: "https://github.com",
     accentLabel: "Enterprise",
   },
   {
@@ -413,26 +412,14 @@ export const PROJECTS: ProjectItem[] = [
 
 export const SKILLS_LIST: string[] = [
   "Python",
-  "Java",
   "SQL",
   "React.js",
-  "Data Structures & Algorithms",
-  "FastAPI",
   "REST APIs",
-  "Tailwind CSS",
   "Electron",
-  "PaddleOCR",
-  "XGBoost",
-  "OOPS",
-  "DBMS",
-  "OSS / BSS",
-  "Telecom Automation",
-  "Networking Basics",
-  "Linux Commands",
-  "GitHub",
-  "GitLab",
-  "Postman",
-  "Cryptography",
+  "Data Structures & Algorithm",
+  "OOPs",
+  "Linux",
+  "Cloud Computing",
 ];
 
 export const SKILL_GROUPS: SkillGroup[] = [

@@ -15,14 +15,11 @@ export default function SkillsPage() {
       <Navbar variant="page" />
 
       <main className="page-ambient-glow flex-1">
-        <div className="mx-auto max-w-[1200px] px-5 py-14 sm:px-8 sm:py-20">
+        <div className="mx-auto max-w-[1200px] px-5 pt-10 pb-14 sm:px-8 sm:pt-14 sm:pb-20">
           {/* Header */}
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl">
-              <p className="text-sm font-semibold text-[#FF4D00]">
-                Technical Capabilities
-              </p>
-              <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-white sm:text-6xl">
+              <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-6xl">
                 Skills &amp; Tooling
               </h1>
               <p className="mt-4 text-base leading-relaxed text-zinc-400 sm:text-lg">
@@ -50,26 +47,17 @@ export default function SkillsPage() {
             ))}
           </div>
 
-          {/* Skills List — Python, Java, SQL, React.js, DSA first */}
+          {/* Skills List — Python, Cloud Computing, SQL, React.js, DSA first */}
           <section className="mt-12" aria-label="Skills list">
-            <div className="flex items-center justify-between">
-              <h2 className="text-xl font-bold tracking-tight text-white">
-                Core Skills &amp; Technologies
-              </h2>
-              <span className="font-mono text-xs text-[#FF4D00]">
-                {SKILLS_LIST.length} SKILLS
-              </span>
-            </div>
+            <h2 className="text-xl font-bold tracking-tight text-white">
+              Core Skills &amp; Technologies
+            </h2>
 
             <div className="mt-6 flex flex-wrap gap-3">
-              {SKILLS_LIST.map((skill, index) => (
+              {SKILLS_LIST.map((skill) => (
                 <div
                   key={skill}
-                  className={`inline-flex items-center gap-2.5 rounded-full border px-4 py-2.5 text-sm font-semibold transition ${
-                    index < 5
-                      ? "border-[#FF4D00]/45 bg-[#FF4D00]/10 text-white"
-                      : "border-white/10 bg-[#121212] text-zinc-200 hover:border-[#FF4D00]/40"
-                  }`}
+                  className="inline-flex items-center gap-2.5 rounded-full border border-[#FF4D00]/45 bg-[#FF4D00]/10 px-4 py-2.5 text-sm font-semibold text-white transition"
                 >
                   <span className="h-1.5 w-1.5 rounded-full bg-[#FF4D00]" />
                   <span>{skill}</span>

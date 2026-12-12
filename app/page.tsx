@@ -77,7 +77,7 @@ export default function HomePage() {
                     3+
                   </p>
                   <p className="mt-0.5 text-xs font-medium text-white/75">
-                    Projects
+                    Major Projects
                   </p>
                 </div>
                 <div className="pl-4">
@@ -117,22 +117,16 @@ export default function HomePage() {
           {/* Hero Bottom 4 Pillars — architectural frosted bar */}
           <div className="relative z-20 w-full border-t border-white/10 bg-gradient-to-t from-black/85 via-black/60 to-black/35 backdrop-blur-md">
             <div className="mx-auto grid w-full max-w-[1360px] grid-cols-1 gap-4 px-6 py-5 sm:grid-cols-2 sm:px-10 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-white/10 lg:px-12">
-              {HERO_PILLARS.map((pillar, idx) => (
+              {HERO_PILLARS.map((pillar) => (
                 <div
                   key={pillar.number}
-                  className={`space-y-1 ${
-                    idx === 0
-                      ? "lg:pr-6"
-                      : idx === 3
-                        ? "lg:pl-6"
-                        : "lg:px-6"
-                  }`}
+                  className="space-y-1 lg:px-6 lg:text-center"
                 >
                   <span className="font-mono text-xs font-semibold text-[#FF773D]">
                     {pillar.number}
                   </span>
                   <h3 className="text-sm font-semibold tracking-tight text-white">
-                    {pillar.number === "#01" ? "Full-Stack" : pillar.title}
+                    {pillar.number === "#01" ? "Full-stack apps" : pillar.title}
                   </h3>
                 </div>
               ))}

@@ -7,7 +7,7 @@ import { EDUCATION, EXPERIENCES, SITE_CONFIG } from "@/data/portfolio";
 export const metadata: Metadata = {
   title: "Experience — Shreyash Dere",
   description:
-    "Work experience, telecom OSS internship at Teliolabs, and academic education of Shreyash S. Dere.",
+    "Work experience, telecom OSS internship at Teliolabs Communication, and academic education of Shreyash S. Dere.",
 };
 
 const STATS = [
@@ -22,14 +22,11 @@ export default function ExperiencePage() {
       <Navbar variant="page" />
 
       <main className="page-ambient-glow flex-1">
-        <div className="mx-auto max-w-[1200px] px-5 py-14 sm:px-8 sm:py-20">
+        <div className="mx-auto max-w-[1200px] px-5 pt-10 pb-14 sm:px-8 sm:pt-14 sm:pb-20">
           {/* Page Header */}
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl">
-              <p className="text-sm font-semibold text-[#FF4D00]">
-                Career Journey
-              </p>
-              <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-white sm:text-6xl">
+              <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-6xl">
                 Experience &amp; Education
               </h1>
               <p className="mt-4 text-base leading-relaxed text-zinc-400 sm:text-lg">
@@ -40,15 +37,16 @@ export default function ExperiencePage() {
             </div>
             <div className="flex flex-wrap gap-3">
               <PillButton
-                href={SITE_CONFIG.resumeUrl}
-                label="Resume PDF"
+                href={SITE_CONFIG.githubUrl}
+                label="GitHub"
                 variant="orange"
                 external
               />
               <PillButton
-                href="/contact"
-                label="Contact Me"
+                href={SITE_CONFIG.naukriUrl}
+                label="Naukri"
                 variant="outline"
+                external
               />
             </div>
           </div>
@@ -72,14 +70,9 @@ export default function ExperiencePage() {
 
           {/* Experience Timeline */}
           <section className="mt-16 space-y-6" aria-label="Work history">
-            <div className="flex items-center justify-between">
-              <h2 className="text-xl font-bold tracking-tight text-white">
-                Internship &amp; Work History
-              </h2>
-              <span className="font-mono text-xs text-[#FF4D00]">
-                {EXPERIENCES.length} ROLE
-              </span>
-            </div>
+            <h2 className="text-xl font-bold tracking-tight text-white">
+              Internship &amp; Work History
+            </h2>
 
             <div className="relative space-y-6 border-l border-white/10 pl-6 sm:pl-8">
               {EXPERIENCES.map((exp, idx) => (

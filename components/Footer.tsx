@@ -54,20 +54,6 @@ export function Footer({ showCtaBanner = true }: FooterProps) {
               </Link>
             ))}
           </nav>
-
-          <div className="flex items-center gap-4 text-xs text-zinc-500">
-            {SITE_CONFIG.socials.map((s) => (
-              <a
-                key={s.label}
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="transition hover:text-white"
-              >
-                {s.label}
-              </a>
-            ))}
-          </div>
         </div>
       </div>
     </footer>

@@ -6,12 +6,7 @@ import { Navbar } from "@/components/Navbar";
 import { PillButton } from "@/components/PillButton";
 import { SITE_CONFIG } from "@/data/portfolio";
 
-const INQUIRY_TYPES = [
-  "Full-Time Role",
-  "Freelance Project",
-  "UI / Frontend Build",
-  "Technical Consulting",
-];
+const INQUIRY_TYPES = ["Full-Time Role"];
 
 export default function ContactPage() {
   const [name, setName] = useState("");
@@ -19,17 +14,48 @@ export default function ContactPage() {
   const [inquiryType, setInquiryType] = useState(INQUIRY_TYPES[0]);
   const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState("");
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !message.trim()) {
       setError("Please fill in your name, email, and message.");
       return;
     }
+
     setError("");
-    setSubmitted(true);
+    setSending(true);
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          inquiryType,
+          message: message.trim(),
+        }),
+      });
+
+      const data = (await response.json().catch(() => null)) as {
+        error?: string;
+      } | null;
+
+      if (!response.ok) {
+        setError(
+          data?.error || "Could not send your message. Please try again."
+        );
+        return;
+      }
+
+      setSubmitted(true);
+    } catch {
+      setError("Network error while sending message. Please try again.");
+    } finally {
+      setSending(false);
+    }
   }
 
   async function handleCopyEmail() {
@@ -47,18 +73,15 @@ export default function ContactPage() {
       <Navbar variant="page" />
 
       <main className="page-ambient-glow flex-1">
-        <div className="mx-auto max-w-[1200px] px-5 py-14 sm:px-8 sm:py-20">
+        <div className="mx-auto max-w-[1200px] px-5 pt-10 pb-14 sm:px-8 sm:pt-14 sm:pb-20">
           {/* Header */}
           <div className="max-w-2xl">
-            <p className="text-sm font-semibold text-[#FF4D00]">
-              Get in Touch
-            </p>
-            <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-white sm:text-6xl">
+            <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-6xl">
               Contact Me
             </h1>
             <p className="mt-4 text-base leading-relaxed text-zinc-400 sm:text-lg">
-              Have a project in mind, an open engineering role, or just want to
-              say hello? Send a message below or reach out directly.
+              Have a project in mind or an open engineering role? Send a message
+              below or reach out directly.
             </p>
           </div>
 
@@ -77,8 +100,8 @@ export default function ContactPage() {
                     <p className="mx-auto max-w-md text-sm leading-relaxed text-zinc-400">
                       Thanks, <span className="text-white">{name}</span>. Your{" "}
                       <span className="text-[#FF621F]">{inquiryType}</span>{" "}
-                      inquiry is ready. For immediate follow-up, you can also
-                      email{" "}
+                      inquiry has been sent. For immediate follow-up, you can
+                      also email{" "}
                       <a
                         href={`mailto:${SITE_CONFIG.email}`}
                         className="underline decoration-[#FF4D00] underline-offset-4 hover:text-white"
@@ -149,7 +172,7 @@ export default function ContactPage() {
                           htmlFor="contact-email"
                           className="block text-xs font-semibold uppercase tracking-wider text-zinc-400"
                         >
-                          Email Address
+                          Your Email
                         </label>
                         <input
                           id="contact-email"
@@ -187,8 +210,9 @@ export default function ContactPage() {
 
                     <PillButton
                       type="submit"
-                      label="Send Message"
+                      label={sending ? "Sending..." : "Send Message"}
                       variant="orange"
+                      disabled={sending}
                     />
                   </form>
                 )}

@@ -8,6 +8,7 @@ interface PillButtonProps {
   external?: boolean;
   download?: boolean;
   type?: "button" | "submit" | "reset";
+  disabled?: boolean;
   onClick?: () => void;
   className?: string;
 }
@@ -20,6 +21,7 @@ export function PillButton({
   external = false,
   download = false,
   type = "button",
+  disabled = false,
   onClick,
   className = "",
 }: PillButtonProps) {
@@ -111,11 +113,11 @@ export function PillButton({
     </>
   );
 
-  const classes = `group relative inline-flex items-center justify-center overflow-hidden rounded-full font-semibold tracking-tight transition-transform duration-200 active:scale-[0.97] ${containerClasses} ${paddingClasses} ${className}`;
+  const classes = `group relative inline-flex items-center justify-center overflow-hidden rounded-full font-semibold tracking-tight transition-transform duration-200 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60 ${containerClasses} ${paddingClasses} ${className}`;
 
   if (!href) {
     return (
-      <button type={type} onClick={onClick} className={classes}>
+      <button type={type} disabled={disabled} onClick={onClick} className={classes}>
         {inner}
       </button>
     );
