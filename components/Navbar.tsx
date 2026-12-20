@@ -9,6 +9,34 @@ interface NavbarProps {
   variant?: "hero" | "page";
 }
 
+/** Returns whether a navigation item matches the current pathname. */
+function isNavItemActive(pathname: string, href: string): boolean {
+  return href === "/" ? pathname === "/" : pathname.startsWith(href);
+}
+
+/** Renders the hamburger or close icon for the mobile navigation toggle. */
+function MenuToggleIcon({ open }: { open: boolean }) {
+  return open ? (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+      <path
+        d="M18 6L6 18M6 6l12 12"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+    </svg>
+  ) : (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+      <path
+        d="M4 7h16M4 12h16M4 17h16"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
 export function Navbar({ variant = "page" }: NavbarProps) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -36,10 +64,7 @@ export function Navbar({ variant = "page" }: NavbarProps) {
           className="hidden items-center gap-1 md:flex"
         >
           {NAV_ITEMS.map((item) => {
-            const active =
-              item.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(item.href);
+            const active = isNavItemActive(pathname, item.href);
 
             return (
               <Link
@@ -73,25 +98,7 @@ export function Navbar({ variant = "page" }: NavbarProps) {
               : "border-white/10 bg-white/[0.04] text-white"
           }`}
         >
-          {mobileOpen ? (
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-              <path
-                d="M18 6L6 18M6 6l12 12"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-              />
-            </svg>
-          ) : (
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-              <path
-                d="M4 7h16M4 12h16M4 17h16"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-              />
-            </svg>
-          )}
+          <MenuToggleIcon open={mobileOpen} />
         </button>
       </div>
 
@@ -106,10 +113,7 @@ export function Navbar({ variant = "page" }: NavbarProps) {
         >
           <nav className="flex flex-col gap-1.5" aria-label="Mobile navigation">
             {NAV_ITEMS.map((item) => {
-              const active =
-                item.href === "/"
-                  ? pathname === "/"
-                  : pathname.startsWith(item.href);
+              const active = isNavItemActive(pathname, item.href);
 
               return (
                 <Link
