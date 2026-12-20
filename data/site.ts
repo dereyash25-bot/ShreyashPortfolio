@@ -18,7 +18,7 @@ export const SITE_CONFIG = {
   location: "Amaravati, Maharashtra, India",
   fullAddress: "Maharashtra, India",
   availability: "Intern @ Teliolabs Communication · Open to Opportunities",
-  resumeUrl: "/resume/Shreyash_S_Dere_Resume.pdf",
+  resumeUrl: "/resume/Shreyash_Dere_Resume.pdf",
   naukriUrl: "https://www.naukri.com",
   githubUrl: "https://github.com/dereyash25-bot",
   socials: [
