@@ -112,7 +112,7 @@ export default function ProjectsPage() {
                       ))}
                     </div>
 
-                    <div className="mt-5 flex items-center justify-between border-t border-white/[0.06] pt-4">
+                    <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.06] pt-4">
                       <PillButton
                         label="Case Study"
                         variant="outline"
@@ -124,7 +124,7 @@ export default function ProjectsPage() {
                           href={project.repoUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-xs text-zinc-400 transition hover:text-white"
+                          className="text-sm font-semibold text-white underline decoration-[#FF4D00] underline-offset-4 transition hover:text-[#FF621F]"
                         >
                           GitHub ↗
                         </a>
@@ -148,7 +148,7 @@ export default function ProjectsPage() {
           onClick={() => setActiveProject(null)}
         >
           <div
-            className="max-h-[88vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-white/15 bg-[#121212] p-6 shadow-2xl sm:p-8"
+            className="max-h-[88vh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-white/15 bg-[#121212] p-6 shadow-2xl sm:p-8"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-4">
@@ -175,18 +175,42 @@ export default function ProjectsPage() {
               {activeProject.description}
             </p>
 
-            {/* Contribution */}
-            <div className="mt-5 rounded-2xl border border-[#FF4D00]/25 bg-[#FF4D00]/10 p-4 text-sm text-zinc-200">
-              <strong className="text-[#FF621F]">Contribution: </strong>
-              {activeProject.roleSummary}
-            </div>
+            {/* Key Contributions */}
+            {activeProject.contributions &&
+              activeProject.contributions.length > 0 && (
+                <div className="mt-6">
+                  <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-[#FF4D00]">
+                    My Contributions
+                  </h3>
+                  <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    {activeProject.contributions.map((item) => (
+                      <div
+                        key={item.number}
+                        className="rounded-2xl border border-white/[0.07] bg-[#161616] p-4 transition-colors hover:border-[#FF4D00]/35"
+                      >
+                        <div className="flex items-center gap-2">
+                          <span className="rounded-full bg-[#FF4D00]/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#FF621F]">
+                            {item.number}
+                          </span>
+                          <h4 className="text-sm font-bold text-white">
+                            {item.title}
+                          </h4>
+                        </div>
+                        <p className="mt-2 text-xs leading-relaxed text-zinc-400">
+                          {item.description}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
 
             {/* Problems Solved */}
             <div className="mt-6">
               <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-[#FF4D00]">
-                Problems Solved
+                Problems Solved &amp; Business Impact
               </h3>
-              <div className="mt-3 space-y-3">
+              <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {activeProject.problemsSolved.map((item) => (
                   <div
                     key={item.title}

@@ -5,7 +5,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Shreyash Dere — Software Developer Portfolio",
   description:
-    "Personal portfolio of Shreyash S. Dere: Intern at Teliolabs Communication, React.js, Python, Java, SQL, AI & Telecom OSS engineering.",
+    "Personal portfolio of Shreyash S. Dere: Intern at Teliolabs Communication, React.js, Python, SQL, AI & Telecom OSS engineering.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

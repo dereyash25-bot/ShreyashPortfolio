@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
-import { PillButton } from "@/components/PillButton";
 import { HERO_PILLARS, SKILLS_LIST } from "@/data/portfolio";
 
 export const metadata: Metadata = {
@@ -17,17 +16,14 @@ export default function SkillsPage() {
       <main className="page-ambient-glow flex-1">
         <div className="mx-auto max-w-[1200px] px-5 pt-10 pb-14 sm:px-8 sm:pt-14 sm:pb-20">
           {/* Header */}
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <div className="max-w-2xl">
-              <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-6xl">
-                Skills &amp; Tooling
-              </h1>
-              <p className="mt-4 text-base leading-relaxed text-zinc-400 sm:text-lg">
-                A structured breakdown of the languages, frameworks, cloud
-                platforms, and design practices I rely on to ship fast products.
-              </p>
-            </div>
-            <PillButton href="/projects" label="See in Action" variant="orange" />
+          <div className="max-w-2xl">
+            <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-6xl">
+              Skills &amp; Tooling
+            </h1>
+            <p className="mt-4 text-base leading-relaxed text-zinc-400 sm:text-lg">
+              A structured breakdown of the languages, frameworks, cloud
+              platforms, and design practices I rely on to ship fast products.
+            </p>
           </div>
 
           {/* Core Pillars (no explanations) */}

@@ -140,7 +140,7 @@ export default function HomePage() {
             <p className="shrink-0 text-xs font-medium leading-snug text-zinc-400">
               Technologies &amp; Stack
               <br />
-              Production Ready
+              Core Stack
             </p>
             <div className="flex flex-wrap items-center gap-3 sm:gap-4">
               {TECH_STRIP.map((tech) => (

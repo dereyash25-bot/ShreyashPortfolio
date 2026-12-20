@@ -2,7 +2,42 @@ import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { PillButton } from "@/components/PillButton";
-import { EDUCATION, EXPERIENCES, SITE_CONFIG } from "@/data/portfolio";
+import {
+  EDUCATION,
+  EXPERIENCES,
+  SITE_CONFIG,
+  type ExperienceCertificate,
+} from "@/data/portfolio";
+
+function CertificateBox({ certificate }: { certificate: ExperienceCertificate }) {
+  return (
+    <div className="mt-5 border-t border-white/[0.06] pt-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/[0.08] bg-[#141414] p-4">
+        <div className="min-w-0">
+          <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#FF4D00]">
+            Completion Certificate
+          </span>
+          <h5 className="mt-1 text-sm font-bold text-white">
+            {certificate.title}
+          </h5>
+          <p className="mt-0.5 text-xs text-zinc-400">
+            {certificate.issuer} · {certificate.duration}
+          </p>
+        </div>
+        {certificate.url && (
+          <PillButton
+            href={certificate.url}
+            label="Certificate"
+            variant="orange"
+            size="sm"
+            external
+            className="shrink-0"
+          />
+        )}
+      </div>
+    </div>
+  );
+}
 
 export const metadata: Metadata = {
   title: "Experience — Shreyash Dere",
@@ -31,8 +66,7 @@ export default function ExperiencePage() {
               </h1>
               <p className="mt-4 text-base leading-relaxed text-zinc-400 sm:text-lg">
                 Hands-on software development and enterprise telecom OSS
-                operations experience across React.js, Python, Java, and REST
-                APIs.
+                operations experience across React.js, Python, and REST APIs.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
@@ -112,43 +146,73 @@ export default function ExperiencePage() {
                     {exp.summary}
                   </p>
 
-                  <ul className="mt-5 space-y-2.5">
-                    {exp.highlights.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-3 text-sm leading-relaxed text-zinc-300"
-                      >
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF4D00]" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  {exp.highlights.length > 0 && (
+                    <ul className="mt-5 space-y-2.5">
+                      {exp.highlights.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-start gap-3 text-sm leading-relaxed text-zinc-300"
+                        >
+                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF4D00]" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {exp.tracks && exp.tracks.length > 0 && (
+                    <div className="mt-6 space-y-5">
+                      {exp.tracks.map((track) => (
+                        <div
+                          key={track.id}
+                          className="rounded-2xl border border-white/[0.08] bg-[#181818] p-5 transition-colors hover:border-[#FF4D00]/35 sm:p-6"
+                        >
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <h4 className="text-lg font-bold tracking-tight text-white">
+                              {track.title}
+                            </h4>
+                            <span className="inline-block rounded-full bg-[#FF4D00]/15 px-3 py-0.5 font-mono text-xs font-semibold text-[#FF621F]">
+                              {track.period}
+                            </span>
+                          </div>
+                          <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+                            {track.summary}
+                          </p>
+                          <ul className="mt-4 space-y-2">
+                            {track.highlights.map((item) => (
+                              <li
+                                key={item}
+                                className="flex items-start gap-2.5 text-sm leading-relaxed text-zinc-300"
+                              >
+                                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF4D00]" />
+                                <span>{item}</span>
+                              </li>
+                            ))}
+                          </ul>
+
+                          {track.skills && track.skills.length > 0 && (
+                            <div className="mt-4 flex flex-wrap gap-2">
+                              {track.skills.map((skill) => (
+                                <span
+                                  key={skill}
+                                  className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[11px] font-medium text-zinc-300"
+                                >
+                                  {skill}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+
+                          {track.certificate && (
+                            <CertificateBox certificate={track.certificate} />
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  )}
 
                   {exp.certificate && (
-                    <div className="mt-6 border-t border-white/[0.06] pt-5">
-                      <div className="flex flex-col gap-4 rounded-2xl border border-white/[0.08] bg-[#181818] p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
-                        <div>
-                          <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#FF4D00]">
-                            Completion Certificate
-                          </span>
-                          <h4 className="mt-1 text-base font-bold text-white">
-                            {exp.certificate.title}
-                          </h4>
-                          <p className="mt-0.5 text-xs text-zinc-400">
-                            {exp.certificate.issuer} · {exp.certificate.duration}
-                          </p>
-                        </div>
-                        {exp.certificate.url && (
-                          <PillButton
-                            href={exp.certificate.url}
-                            label="Certificate"
-                            variant="orange"
-                            size="sm"
-                            external
-                          />
-                        )}
-                      </div>
-                    </div>
+                    <CertificateBox certificate={exp.certificate} />
                   )}
                 </article>
               ))}

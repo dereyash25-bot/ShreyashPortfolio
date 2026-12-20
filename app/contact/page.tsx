@@ -6,12 +6,9 @@ import { Navbar } from "@/components/Navbar";
 import { PillButton } from "@/components/PillButton";
 import { SITE_CONFIG } from "@/data/portfolio";
 
-const INQUIRY_TYPES = ["Full-Time Role"];
-
 export default function ContactPage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [inquiryType, setInquiryType] = useState(INQUIRY_TYPES[0]);
   const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
@@ -59,9 +56,8 @@ export default function ContactPage() {
         body: JSON.stringify({
           name: trimmedName,
           email: trimmedEmail,
-          inquiryType,
           message: trimmedMessage,
-          _subject: `[Portfolio] ${inquiryType} from ${trimmedName}`,
+          _subject: `[Portfolio] Message from ${trimmedName}`,
         }),
       });
 
@@ -131,9 +127,8 @@ export default function ContactPage() {
                       Message Received!
                     </h2>
                     <p className="mx-auto max-w-md text-sm leading-relaxed text-zinc-400">
-                      Thanks, <span className="text-white">{name}</span>. Your{" "}
-                      <span className="text-[#FF621F]">{inquiryType}</span>{" "}
-                      inquiry has been sent. For immediate follow-up, you can
+                      Thanks, <span className="text-white">{name}</span>. Your
+                      message has been sent. For immediate follow-up, you can
                       also email{" "}
                       <a
                         href={`mailto:${SITE_CONFIG.email}`}
@@ -157,31 +152,6 @@ export default function ContactPage() {
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-6" noValidate>
-                    <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-400">
-                        Inquiry Type
-                      </label>
-                      <div className="mt-3 flex flex-wrap gap-2">
-                        {INQUIRY_TYPES.map((type) => {
-                          const active = inquiryType === type;
-                          return (
-                            <button
-                              key={type}
-                              type="button"
-                              onClick={() => setInquiryType(type)}
-                              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 active:scale-[0.97] ${
-                                active
-                                  ? "bg-[#FF4D00] text-white"
-                                  : "border border-white/10 bg-white/[0.03] text-zinc-300 hover:border-white/25"
-                              }`}
-                            >
-                              {type}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-
                     <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                       <div>
                         <label

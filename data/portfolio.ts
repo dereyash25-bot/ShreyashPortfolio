@@ -9,6 +9,23 @@ export interface Pillar {
   description: string;
 }
 
+export interface ExperienceCertificate {
+  title: string;
+  issuer: string;
+  duration: string;
+  url?: string;
+}
+
+export interface ExperienceTrack {
+  id: string;
+  title: string;
+  period: string;
+  summary: string;
+  highlights: string[];
+  skills?: string[];
+  certificate?: ExperienceCertificate;
+}
+
 export interface ExperienceItem {
   id: string;
   role: string;
@@ -18,13 +35,9 @@ export interface ExperienceItem {
   type: string;
   summary: string;
   highlights: string[];
+  tracks?: ExperienceTrack[];
   stack: string[];
-  certificate?: {
-    title: string;
-    issuer: string;
-    duration: string;
-    url?: string;
-  };
+  certificate?: ExperienceCertificate;
 }
 
 export interface EducationItem {
@@ -44,6 +57,12 @@ export interface ProjectMetric {
   value: string;
 }
 
+export interface ProjectContribution {
+  number: string;
+  title: string;
+  description: string;
+}
+
 export interface ProjectItem {
   id: string;
   number: string;
@@ -54,6 +73,7 @@ export interface ProjectItem {
   description: string;
   impact: string;
   roleSummary: string;
+  contributions?: ProjectContribution[];
   problemsSolved: ProjectProblem[];
   architectureHighlights: string[];
   metrics: ProjectMetric[];
@@ -86,7 +106,7 @@ export const SITE_CONFIG = {
   aboutEyebrow: "Behind the Craft",
   aboutHeadline: "Shaping Reliable Systems & Clean Interfaces",
   aboutBody:
-    "B.Tech Computer Science Engineering student with 6 months of internship experience at Teliolabs Communication. I build fast, responsive React web applications, Python and Java backends, and practical automation tools that solve real-world business problems.",
+    "B.Tech Computer Science Engineering student with 6 months of internship experience at Teliolabs Communication. I build fast, responsive React web applications, Python backends, and practical automation tools that solve real-world business problems.",
   aboutSubCta: "Let's Build Something Meaningful Together",
   email: "dereyash25@gmail.com",
   phone: "+91-76204-20823",
@@ -119,11 +139,11 @@ export const HERO_PILLARS: Pillar[] = [
   {
     number: "#02",
     title: "Backend & REST APIs",
-    description: "Python, FastAPI, Java & third-party app integrations.",
+    description: "Python, FastAPI & third-party app integrations.",
   },
   {
     number: "#03",
-    title: "Telecom & Automation",
+    title: "Automation",
     description: "Automated job monitoring, alerts & client reporting.",
   },
   {
@@ -135,11 +155,11 @@ export const HERO_PILLARS: Pillar[] = [
 
 export const TECH_STRIP = [
   { name: "Python", symbol: "PY" },
-  { name: "Data Structure & Algorithm", symbol: "DS" },
   { name: "React.js", symbol: "⚛" },
   { name: "SQL", symbol: "DB" },
   { name: "FastAPI", symbol: "⚡" },
-  { name: "Cloud Computing", symbol: "CC" },
+  { name: "REST APIs", symbol: "⇄" },
+  { name: "Cloud Fundamentals", symbol: "CC" },
 ];
 
 export const HOME_HIGHLIGHT_CARDS = [
@@ -166,7 +186,7 @@ export const HOME_HIGHLIGHT_CARDS = [
     eyebrow: "Technical Stack",
     title: "Skills",
     subtitle:
-      "Python, SQL, React.js, FastAPI, DSA, OOPS, Linux, Git & API testing.",
+      "Python, SQL, React.js, FastAPI, Linux, Git & API testing.",
     href: "/skills",
     cta: "Inspect Skills",
   },
@@ -182,28 +202,72 @@ export const EXPERIENCES: ExperienceItem[] = [
     type: "6 Months Internship",
     summary:
       "Worked across both internal web products and client-facing telecom automation—building HR platform features for SmartTrack and helping design and automate daily monitoring and reporting for Tata Tele Business Services (TTBS).",
-    highlights: [
-      "Co-authored the requirements specification and automation workflow for TTBS network job monitoring across ECI, Nokia, MPLS, and Tejas systems.",
-      "Helped replace manual terminal and database checks with automated 13-step job validation, stuck-process detection, and scheduled client email reports.",
-      "Built responsive React.js pages and backend API integrations for SmartTrack, connecting Zoho People and Keka HR to keep employee records in sync.",
-      "Supported day-to-day telecom operations through shift monitoring, log analysis, and troubleshooting.",
+    highlights: [],
+    tracks: [
+      {
+        id: "track-smarttrack",
+        title: "SmartTrack — Employee Background Check Network",
+        period: "29 June – 29 Sep 2026",
+        summary:
+          "Built internal B2B web platform features enabling HR teams to verify candidate work history and rehire eligibility.",
+        highlights: [
+          "Built responsive React.js portal pages for HR and Admin workflows, candidate PAN lookups, and verified PDF background reports.",
+          "Connected backend REST APIs with Zoho People and Keka HR to keep employee work and exit records in sync.",
+        ],
+        skills: [
+          "React.js",
+          "Python",
+          "REST APIs",
+          "PostgreSQL",
+          "Docker",
+          "Redis",
+          "Keka HR API",
+          "SQL",
+        ],
+        certificate: {
+          title: "SmartTrack Internship Certificate",
+          issuer: "Teliolabs Communication",
+          duration: "29 June – 29 Sep 2026",
+          url: "/certificates/Teliolabs_Internship_Certificate.pdf",
+        },
+      },
+      {
+        id: "track-telecom",
+        title: "Telecom Networking Automation (TTBS)",
+        period: "3 Sep – 3 Dec 2026",
+        summary:
+          "Designed and automated daily network job monitoring, validation, and scheduled client reporting for Tata Tele Business Services (TTBS).",
+        highlights: [
+          "Worked on automation that generates automatic email alerts whenever a Circuit ID fails across any vendor (ECI, Nokia, MPLS, Tejas).",
+          "Built the React.js frontend dashboard and integrated backend REST APIs for live network monitoring.",
+          "Supported database operations by creating services for users in Unified Assurance (UA), alongside daily telecom operations, log analysis, and documentation.",
+        ],
+        skills: [
+          "React.js",
+          "Spring Boot",
+          "REST APIs",
+          "OSS / BSS",
+          "Unified Assurance (UA)",
+          "SQL",
+          "Linux",
+        ],
+        certificate: {
+          title: "Telecom Automation Internship Certificate",
+          issuer: "Teliolabs Communication",
+          duration: "3 Sep – 3 Dec 2026",
+          url: "/certificates/Teliolabs_Internship_Certificate.pdf",
+        },
+      },
     ],
     stack: [
       "React.js",
       "Python",
       "FastAPI",
-      "Java",
       "REST APIs",
       "Redis",
       "OSS / BSS",
       "SQL",
     ],
-    certificate: {
-      title: "Internship Completion Certificate",
-      issuer: "Teliolabs Communication",
-      duration: "6 Months Internship · June 2026 – Dec 2026",
-      url: "/certificates/Teliolabs_Internship_Certificate.pdf",
-    },
   },
 ];
 
@@ -237,46 +301,100 @@ export const PROJECTS: ProjectItem[] = [
     category: "Full-Stack",
     year: "2026",
     tagline:
-      "A B2B web platform that lets HR teams verify a candidate's past work history and rehire eligibility in seconds.",
+      "A multi-tenant B2B SaaS platform that simplifies employee background checks, rehire eligibility, and HRMS sync.",
     description:
-      "Connects companies and HR teams onto one shared verification network with dedicated HR and Admin portals. HR teams can upload employee exit records, sync existing tools like Zoho People or Keka HR, search candidates by PAN number, and download verified PDF background reports.",
+      "SmartTrack is a multi-tenant B2B SaaS platform built to make employee background verification (BGV) effortless. It helps organizations manage work records, verify candidate job history, check rehire eligibility, and connect external HRMS tools like Keka HR.",
     impact:
-      "Replaces weeks of manual phone and email follow-ups with instant candidate lookups, clear rehire ratings, and ready-to-download PDF reports.",
+      "Streamlines subscription tracking, plan-based HR access across Free, Silver, and Gold tiers, Keka HR connectivity, and core backend API workflows.",
     roleSummary:
-      "Built responsive React.js portal pages and connected backend APIs with Zoho People and Keka HR systems.",
+      "Built subscription, license & quota, billing, add-on, and tier-based HR access modules—plus Keka HR integration, Python backend APIs, and technical documentation.",
+    contributions: [
+      {
+        number: "01",
+        title: "License & Quota Management",
+        description:
+          "Built and improved subscription-based license and quota tools so HR teams can easily track usage limits and available seats.",
+      },
+      {
+        number: "02",
+        title: "Billing & Subscription Management",
+        description:
+          "Designed clean billing and subscription views, giving companies clear visibility into active plans and subscription details.",
+      },
+      {
+        number: "03",
+        title: "Add-on Management",
+        description:
+          "Added add-on management features so organizations can flexibly unlock extra platform capabilities as their needs grow.",
+      },
+      {
+        number: "04",
+        title: "HR Access Management",
+        description:
+          "Implemented plan-based HR access controls across Free, Silver, and Gold subscription tiers.",
+      },
+      {
+        number: "05",
+        title: "Keka HR Integration",
+        description:
+          "Connected Keka HR with SmartTrack to keep external HRMS data synced smoothly with the verification platform.",
+      },
+      {
+        number: "06",
+        title: "Chatbot",
+        description:
+          "Built and integrated an interactive chatbot feature to help HR teams navigate SmartTrack workflows and resolve queries faster.",
+      },
+      {
+        number: "07",
+        title: "Technical Documentation",
+        description:
+          "Created and maintained clear technical documentation to support smooth onboarding and ongoing development.",
+      },
+    ],
     problemsSolved: [
       {
-        title: "Slow Manual Background Checks",
+        title: "Difficult Subscription Tracking",
         solution:
-          "Instead of HR teams waiting days or weeks for replies from past employers, verified companies upload work and exit records once—allowing instant PAN-based candidate searches and downloadable PDF reports.",
+          "Improved license and quota visibility so HR teams can monitor active limits and remaining resources in real time.",
       },
       {
-        title: "Unclear Hiring & Conduct Feedback",
+        title: "Billing Information Management",
         solution:
-          "Standardized candidate reviews into clear Rehire Eligibility statuses (Yes, Conditional, or No) using structured performance ratings and clear conduct flags (like absconding or fake documents).",
+          "Organized company plan and subscription details into clean, easy-to-scan billing interfaces.",
       },
       {
-        title: "Tedious Manual Data Entry",
+        title: "Limited Additional Capabilities",
         solution:
-          "Made onboarding effortless with 4 upload options: single record form with document reading, CSV/Excel bulk upload, one-click Zoho & Keka HR sync, and a developer REST API.",
+          "Built add-on management functionality so organizations can tailor and expand features beyond their base plan.",
       },
       {
-        title: "Employee Data Privacy & Access Control",
+        title: "Plan-Based HR Access",
         solution:
-          "Protected sensitive details like PAN numbers with encrypted hashing, tracked employee consent, and added company-level permissions and activity logs.",
+          "Supported structured, subscription-tier access controls across Free, Silver, and Gold plans.",
+      },
+      {
+        title: "Separate HRMS Platforms",
+        solution:
+          "Integrated Keka HR connectivity to bridge external HR systems directly with SmartTrack.",
+      },
+      {
+        title: "Disconnected Platform Modules",
+        solution:
+          "Supported Python backend and REST API development so core modules and integrations work reliably together.",
       },
     ],
     architectureHighlights: [
-      "Two Portals: HR Portal (search, upload, directory, quotas) & Admin Portal (company approvals, billing, support)",
-      "4 Ways to Add Data: Single form, CSV/Excel bulk upload, Zoho/Keka HR sync, and REST API",
-      "Standardized Rehire Scoring & Instant PDF Background Report Download",
-      "Encrypted PAN Lookups, Employee Consent Tracking & Role-Based Permissions",
+      "Subscription-based License, Quota, Billing & Add-on Management",
+      "Plan-based HR Access Control across Free, Silver & Gold tiers",
+      "Keka HR Integration & Python REST API Backend",
+      "Clear Technical Documentation for Core Modules & Integrations",
     ],
     metrics: [
-      { label: "Upload Options", value: "4 Methods" },
-      { label: "HR Sync", value: "Zoho & Keka" },
-      { label: "Lookup Speed", value: "Instant" },
-      { label: "Data Safety", value: "Encrypted" },
+      { label: "Subscription Tiers", value: "3 Plans" },
+      { label: "HRMS Sync", value: "Keka HR" },
+      { label: "Modules Built", value: "7 Areas" },
+      { label: "Backend", value: "Python API" },
     ],
     homeStack: ["React.js", "Python", "REST APIs", "Docker", "Redis"],
     stack: [
@@ -286,7 +404,7 @@ export const PROJECTS: ProjectItem[] = [
       "PostgreSQL",
       "Docker",
       "Redis & Celery",
-      "Zoho & Keka API",
+      "Keka HR API",
       "SQL",
     ],
     liveUrl: "/experience",
@@ -295,42 +413,84 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "proj-2",
     number: "#02",
-    title: "Telecom Networking Automation",
+    title: "Telecom Network Monitoring & Automation",
     category: "Automation",
     year: "2026",
     tagline:
-      "Automated network job monitoring and daily client report delivery for Tata Tele Business Services (TTBS).",
+      "Streamlining network job monitoring, automated Circuit ID failure alerts, and scheduled client reporting across ECI, Nokia, MPLS, and Tejas platforms.",
     description:
-      "Built at Teliolabs Communication to eliminate manual server checking and Excel report building. The system automatically checks daily network discovery jobs across multiple telecom vendors (ECI, Nokia, MPLS, Tejas), spots failed or stuck steps early, and sends formatted status reports to the client.",
+      "A telecom automation project focused on streamlining network job monitoring and operational workflows across ECI, Nokia, MPLS, and Tejas platforms. Automates Circuit ID failure email alerts, integrates backend monitoring APIs into a React.js dashboard, and supports Unified Assurance (UA) user services.",
     impact:
-      "Saves daily manual effort for operations teams, catches silent job failures early, and ensures accurate client reports are delivered on time.",
+      "Automatically alerts teams when any Circuit ID fails across vendors, gives operators a unified frontend dashboard, and reduces repetitive manual checks.",
     roleSummary:
-      "Co-authored the business requirements document and built React UI components, API integrations, and automated monitoring workflows.",
+      "Built Circuit ID failure auto-email automation, created the React.js frontend dashboard with backend API integration, configured UA user services in the database, and supported daily telecom operations and documentation.",
+    contributions: [
+      {
+        number: "01",
+        title: "Circuit ID Failure Auto-Email",
+        description:
+          "Worked on automation that automatically generates and sends email alerts whenever any Circuit ID fails across ECI, Nokia, MPLS, or Tejas vendors.",
+      },
+      {
+        number: "02",
+        title: "Frontend Dashboard & API Integration",
+        description:
+          "Created the React.js frontend dashboard and integrated backend REST APIs so teams can monitor job status and failures in one place.",
+      },
+      {
+        number: "03",
+        title: "Database & UA User Services",
+        description:
+          "Supported database operations by creating and configuring services for users in Unified Assurance (UA) along with SQL verification checks.",
+      },
+      {
+        number: "04",
+        title: "Daily Telecom Operations",
+        description:
+          "Supported day-to-day telecom operations through shift monitoring, server log analysis, and failure troubleshooting.",
+      },
+      {
+        number: "05",
+        title: "Technical Documentation",
+        description:
+          "Prepared and maintained clear operational and automation documentation for ongoing support and handover.",
+      },
+    ],
     problemsSolved: [
       {
-        title: "Manual 13-Step Job Checking",
+        title: "Missed Circuit ID Failures",
         solution:
-          "Instead of analysts manually querying databases to check if each step finished in order, the system automatically checks all 13 stages, flags stuck jobs, and helps restart from the exact failed step.",
+          "Automated email generation whenever a Circuit ID fails across any vendor, ensuring faster detection without manual terminal checks.",
       },
       {
-        title: "Missed Incomplete Network Files",
+        title: "Fragmented Monitoring Views",
         solution:
-          "Automatically checks Nokia network dump files for missing end markers caused by disk-space issues—catching incomplete files that previously required manual terminal inspection.",
+          "Created a React.js frontend dashboard integrated with backend APIs so operators get clear visibility into network job execution.",
       },
       {
-        title: "Slow Manual Excel Reporting",
+        title: "Manual UA Service Provisioning",
         solution:
-          "Turns raw server logs into clean Completed / Failed / Warning statuses, builds the TTBS-format report automatically, and sends it by email.",
+          "Supported database setup by creating user services in Unified Assurance (UA) and streamlining SQL-based verification checks.",
+      },
+      {
+        title: "Stuck & Failed Processes",
+        solution:
+          "Improved identification of stuck and failed processes across ECI, Nokia, MPLS, and Tejas through automated job tracking.",
+      },
+      {
+        title: "Manual Client Status Reports",
+        solution:
+          "Reduced manual effort in log analysis and report preparation, supporting consistent and timely client reporting.",
       },
     ],
     architectureHighlights: [
-      "Automated checks across ECI, Nokia, MPLS, and Tejas network systems",
-      "13-step job sequence validation and stuck-process detection",
-      "Automatic file completeness checks to catch truncated logs",
-      "One-click TTBS Excel/CSV report generation and automated email delivery",
+      "Automated Circuit ID failure email alerts across ECI, Nokia, MPLS, and Tejas",
+      "React.js monitoring dashboard integrated with backend REST APIs",
+      "Database support & user service creation in Unified Assurance (UA)",
+      "Automated network job monitoring, log analysis, and operational documentation",
     ],
     metrics: [
-      { label: "Job Checks", value: "13 Stages" },
+      { label: "Alerts", value: "Auto Email" },
       { label: "Vendors", value: "ECI / Nokia / Tejas" },
       { label: "Reporting", value: "Automated" },
       { label: "Role", value: "Co-Author & Dev" },
@@ -343,7 +503,7 @@ export const PROJECTS: ProjectItem[] = [
       "REST APIs",
       "OSS / BSS",
       "SQL",
-      "Linux CLI",
+      "Linux",
     ],
     liveUrl: "/experience",
     accentLabel: "Enterprise",
@@ -357,16 +517,21 @@ export const PROJECTS: ProjectItem[] = [
     tagline:
       "Desktop banking app that reads paper cheques, checks signatures, and flags fraud in under 2 seconds.",
     description:
-      "My final-year B.Tech project built with an Electron + React desktop interface, a Python FastAPI backend, and a MySQL/SQLite database. It helps bank staff scan paper cheques, read key details automatically, spot tampered cheques or forged signatures, and safely approve valid cheques fast.",
+      "My final-year B.Tech project built with an Electron + React desktop interface, a Python FastAPI backend, and a MySQL/SQLite database. It helps bank staff scan paper cheques, read key details automatically, detect digital image manipulation or forged signatures, and safely approve valid cheques fast.",
     impact:
       "Caught 100% of test fraud cases while auto-approving over 91% of genuine cheques in about 1.85 seconds—with clear visual explanations for bank reviewers.",
     roleSummary:
-      "Co-built the cheque scanning & OCR pipeline, FastAPI backend, Electron/React desktop app, AI signature check, and tamper-proof audit log.",
+      "Co-built the cheque scanning & OCR pipeline, FastAPI backend, Electron/React desktop app, AI signature check, digital image manipulation detection, and tamper-proof audit log.",
     problemsSolved: [
       {
         title: "Slow Manual Cheque Checking",
         solution:
           "Automatically checks scan clarity, reads IFSC codes, account numbers, and written amounts using OCR, and verifies bank rules in under 2 seconds.",
+      },
+      {
+        title: "Digital Image Manipulation",
+        solution:
+          "Detects edited or doctored cheque scans—catching pixel tampering, copy-move alterations, altered amounts, and compression inconsistencies before approval.",
       },
       {
         title: "Detecting Fake Signatures Without Sharing Customer Data",
@@ -376,13 +541,13 @@ export const PROJECTS: ProjectItem[] = [
       {
         title: "Clear Decisions & Tamper-Proof Records",
         solution:
-          "Shows tellers exactly why a cheque was flagged (ink tampering, signature mismatch, duplicate scan) and saves every decision in a tamper-proof digital log.",
+          "Shows tellers exactly why a cheque was flagged (digital image manipulation, ink tampering, signature mismatch, duplicate scan) and saves every decision in a tamper-proof digital log.",
       },
     ],
     architectureHighlights: [
       "Desktop App: Electron + React UI connected to a fast Python FastAPI backend and MySQL/SQLite database",
       "Smart OCR Reader: Accurately reads IFSC codes, account numbers, and Indian Rupees in words & figures",
-      "Tampering & Signature Check: Spots edited scans, ink differences, duplicate cheques, and forged signatures",
+      "Digital Image Manipulation & Signature Check: Spots edited scans, pixel/ink tampering, duplicate cheques, and forged signatures",
       "Clear Explanations & Tamper-Proof Audit Log for every banking decision",
     ],
     metrics: [
@@ -405,7 +570,7 @@ export const PROJECTS: ProjectItem[] = [
       "JWT",
     ],
     liveUrl: "/contact",
-    repoUrl: "https://github.com",
+    repoUrl: "https://github.com/shrijittapare/LastProject",
     accentLabel: "AI / FinTech",
   },
 ];
@@ -415,11 +580,10 @@ export const SKILLS_LIST: string[] = [
   "SQL",
   "React.js",
   "REST APIs",
-  "Electron",
-  "Data Structures & Algorithm",
-  "OOPs",
+  "FastAPI",
   "Linux",
-  "Cloud Computing",
+  "Redis",
+  "Docker",
 ];
 
 export const SKILL_GROUPS: SkillGroup[] = [
@@ -429,9 +593,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     subtitle: "Strong algorithmic and object-oriented engineering foundations.",
     skills: [
       { name: "Python", level: 92, note: "FastAPI, Celery, OCR pipelines & ML" },
-      { name: "Java", level: 88, note: "OOPS, backend logic & problem solving" },
       { name: "SQL & DBMS", level: 88, note: "MySQL, SQLite, relational modeling & polling" },
-      { name: "Data Structures & Algorithms", level: 86, note: "Graphs, optimization & problem solving" },
     ],
   },
   {
@@ -442,7 +604,6 @@ export const SKILL_GROUPS: SkillGroup[] = [
       { name: "React.js", level: 92, note: "Multi-tenant SaaS portals & enterprise UI" },
       { name: "REST APIs & FastAPI", level: 90, note: "Zoho/Keka OAuth, X-API-Key & micro-routers" },
       { name: "Electron & Desktop UI", level: 82, note: "Secure IPC teller workspace & Tailwind CSS" },
-      { name: "OOPS & System Design", level: 86, note: "Modular multi-tier architecture" },
     ],
   },
   {
@@ -472,7 +633,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
 export const CONTACT_FAQS = [
   {
     q: "What roles am I currently looking for?",
-    a: "Software Developer, Full-Stack Developer (React / Python / FastAPI / Java), and Backend, AI, or Telecom Automation Engineering roles.",
+    a: "Software Developer, Full-Stack Developer (React / Python / FastAPI), and Backend, AI, or Telecom Automation Engineering roles.",
   },
   {
     q: "Where am I based and can I relocate?",
